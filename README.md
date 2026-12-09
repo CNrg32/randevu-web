@@ -1,32 +1,67 @@
-# React + TypeScript + Vite
+# Randevu · Randevu Yönetim Paneli
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Berber, kuaför, güzellik salonu, restoran ve internet cafe gibi işletmelerin randevularını tek yerden yönetmesi için
+hazırlanmış bir web uygulaması. Web Geliştirme (JavaScript) eğitimi proje çalışmasıdır.
 
-Currently, two official plugins are available:
+**Canlı site:** https://cnrg32.github.io/randevu-web/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Randevular](docs/screenshots/randevular.png)
 
-## React Compiler
+## Özellikler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| İşlem | Nerede |
+|---|---|
+| **Ekle** | *+ Yeni randevu* formu, alan doğrulamalı (geçmiş tarih, eksik bilgi, geçersiz telefon kontrolü) |
+| **Listele** | Ana sayfa: arama, tarih / durum / kategori filtresi, 4 farklı sıralama, özet kartları |
+| **Güncelle** | *Düzenle* sayfası ve kartlardaki *Onayla* / *Tamamlandı* butonları |
+| **Sil** | *Sil* butonu, onay penceresiyle |
 
-## Expanding the Oxlint configuration
+- Veriler tarayıcının **LocalStorage** alanında saklanır; sayfa yenilense de kaybolmaz
+- İlk açılışta örnek randevular yüklenir (Hakkında sayfasından yeniden yüklenebilir)
+- Mobil uyumlu (responsive) tasarım, bildirim (toast) mesajları, klavye ile kapatılabilen onay penceresi
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Kullanılan Teknolojiler
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vite.dev) (geliştirme sunucusu ve derleme)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [React Router](https://reactrouter.com) (sayfa geçişleri)
+- LocalStorage (veri saklama)
+- GitHub Pages + GitHub Actions (yayın)
+
+## Kurulum ve Çalıştırma
+
+Gereksinim: Node.js 20 veya üzeri.
+
+```bash
+git clone https://github.com/CNrg32/randevu-web.git
+cd randevu-web
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Tarayıcıda `http://localhost:5173` adresini açın. Üretim derlemesi için `npm run build`, derlemeyi önizlemek için
+`npm run preview`.
+
+## Klasör Yapısı
+
+```
+src/
+├── components/   # Navbar, AppointmentCard, AppointmentForm, FilterBar, StatsCards, ConfirmDialog, ...
+├── pages/        # AppointmentsPage (listeleme), NewAppointmentPage (ekleme),
+│                 # EditAppointmentPage (güncelleme), AboutPage
+├── interfaces/   # Appointment.ts – veri tipleri
+├── hooks/        # useAppointments (LocalStorage CRUD), context'ler
+├── data/         # örnek veriler
+└── utils/        # etiketler ve biçimlendirme yardımcıları
+```
+
+## Ekran Görüntüleri
+
+| Yeni randevu | Düzenleme | Mobil |
+|---|---|---|
+| ![Yeni randevu](docs/screenshots/yeni-randevu.png) | ![Düzenle](docs/screenshots/duzenle.png) | ![Mobil](docs/screenshots/mobil.png) |
+
+## Yayın
+
+`main` dalına her gönderimde [GitHub Actions](.github/workflows/deploy.yml) projeyi derleyip GitHub Pages'e yayınlar.

@@ -1,23 +1,12 @@
 import { useState, type FormEvent } from 'react'
 
 import type { AppointmentInput, BusinessCategory } from '../interfaces/Appointment'
+import { EMPTY_APPOINTMENT } from '../data/emptyAppointment'
 import { CATEGORY_LABELS, STATUS_LABELS, todayIso } from '../utils/labels'
 
 const input =
   'mt-1 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-800 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
 
-export const EMPTY_APPOINTMENT: AppointmentInput = {
-  customerName: '',
-  customerPhone: '',
-  businessName: '',
-  category: 'berber',
-  service: '',
-  price: 0,
-  date: todayIso(),
-  time: '10:00',
-  status: 'pending',
-  note: '',
-}
 
 type Errors = Partial<Record<keyof AppointmentInput, string>>
 
